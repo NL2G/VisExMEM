@@ -53,6 +53,8 @@ VisExMEM is trained in three stages: multi-task SFT, counterfactual refinement, 
   <img src="assets/training.png" alt="VisExMEM training pipeline" width="100%">
 </p>
 
+The training scripts, settings and commands are in [training/](training/README.md).
+
 ## 📊 AGITA-Bench
 
 [AGITA-Bench](https://huggingface.co/datasets/nllg/AGITA-Bench) evaluates image–text alignment metrics on 600 image–text pairs and 8,735 atomic claims.
@@ -73,6 +75,11 @@ ds = load_dataset("nllg/AGITA-Bench", split="test")
 │   ├── verification.py     # claim scores
 │   ├── model.py            # model loading
 │   └── prompts.py          # prompts and task tokens
+├── training/
+│   ├── train_sft.py             # stage 1
+│   ├── train_counterfactual.py  # stage 2
+│   ├── train_gdpo.py            # stage 3
+│   └── configs/                 # settings of each stage
 ├── score.py                # command-line scoring
 └── requirements.txt
 ```

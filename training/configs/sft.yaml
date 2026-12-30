@@ -1,0 +1,17 @@
+seed: 20260830
+warmup: 0.03
+
+data:
+  decomposition: data/decomposition.jsonl
+  verification: data/verification.jsonl
+  evidence_selection: data/evidence_selection.jsonl
+  explanation: data/explanation.jsonl
+
+# batch_size is the total over all GPUs; tasks gives the mixture
+phases:
+  - {tasks: {decomposition: 1}, batch_size: 128, learning_rate: 1.0e-5}
+  - {tasks: {verification: 1}, batch_size: 64, learning_rate: 1.0e-5}
+  - {tasks: {evidence_selection: 1}, batch_size: 64, learning_rate: 1.0e-5}
+  - tasks: {decomposition: 8, verification: 9, evidence_selection: 4, explanation: 3}
+    batch_size: 64
+    learning_rate: 7.0e-6

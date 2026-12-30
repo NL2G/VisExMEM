@@ -20,6 +20,11 @@ def verify(vlm, image, text, claim, claim_type, boxes=()):
 
 def answer_score(vlm, inputs, answer):
     """Mean log-probability of the answer tokens."""
+    return token_logprobs(vlm, inputs, answer).mean()
+
+
+def token_logprobs(vlm, inputs, answer):
+    """Log-probability of each answer token given the input."""
     inputs = dict(inputs)
     inputs["input_ids"] = torch.cat([inputs["input_ids"], answer], dim=1)
     inputs["attention_mask"] = torch.cat(
@@ -29,4 +34,4 @@ def answer_score(vlm, inputs, answer):
             [inputs["mm_token_type_ids"], torch.zeros_like(answer)], dim=1)
     logits = vlm.model(**inputs, logits_to_keep=answer.shape[1] + 1).logits[:, :-1]
     logprobs = torch.log_softmax(logits.float(), dim=-1)
-    return logprobs.gather(2, answer.unsqueeze(-1)).mean()
+    return logprobs.gather(2, answer.unsqueeze(-1)).squeeze(-1)

@@ -1,0 +1,23 @@
+seed: 20260830
+learning_rate: 1.0e-6
+warmup: 0.03
+steps: 5560
+gradient_accumulation: 2
+evaluate_every: 100
+
+data:
+  verification: data/verification.jsonl
+  evidence: data/evidence.jsonl
+  counterfactual: data/counterfactual.jsonl
+  decomposition: data/decomposition.jsonl
+  validation: data/validation.jsonl
+
+mixture: {gdpo: 7, counterfactual: 2, decomposition: 1}
+group_size: 4         # examples per step, over all GPUs
+
+gdpo: {rollouts: 8, temperature: 0.7, max_new_tokens: 16, clip: 0.2, kl_weight: 0.02}
+causal_weight: 0.3
+causal_ramp: {length: 100, maximum: 0.5}
+causal_loss: {gamma_comp: 0.25, gamma_drop: 0.25, gamma_suff: 0.75, gamma_max: 1.0,
+              w_comp: 1.0, w_drop: 0.5, w_suff: 1.0, w_suff_drop: 0.25}
+pair_loss: {gamma: 3.0, tau_pos: 3.0, tau_neg: 2.0, keep: 1.0, w_pair: 1.0, w_pos: 0.5, w_neg: 0.5}

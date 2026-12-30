@@ -1,0 +1,19 @@
+seed: 20260830
+steps: 450
+learning_rate: 5.0e-7
+weight_decay: 0.01
+warmup: 0.04
+evaluations: 8
+
+data:
+  counterfactual: data/counterfactual.jsonl
+  verification: data/verification.jsonl
+  decomposition: data/decomposition.jsonl
+  validation: data/validation.jsonl
+
+mixture: {counterfactual: 8, verification: 1, decomposition: 1}
+group_size: 4         # examples per group, over all GPUs
+groups_per_update: 8
+
+pair_loss: {gamma: 3.0, tau_pos: 3.0, tau_neg: 2.0, keep: 1.0, w_pair: 1.0, w_pos: 0.5, w_neg: 0.5}
+replay_loss: {weight: 0.5, rho: 0.25, floor: 1.5}
