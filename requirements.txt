@@ -1,0 +1,6 @@
+torch>=2.6
+torchvision
+transformers==5.7.0
+peft==0.18.1
+accelerate
+pillow
